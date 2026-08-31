@@ -44,6 +44,9 @@ See https://nextgen.mettleci.io/mettleci-cli/datastage-namespace/#datastage-impo
 <!-- BEGIN MCIX-ACTION-DOCS -->
 # MCIX Datastage Import
 
+> [!CAUTION]
+> This action is provided as a **technology preview** which may change, break, or disappear at any point and without warning.
+
 Import assets into an IBM DataStage project on IBM Software Hub (Cloud Pak) using the MettleCI MCIX CLI
 
 > Namespace: `datastage`<br>
@@ -77,6 +80,8 @@ jobs:
           # assets: <optional>
           # project: <optional>
           # project-id: <optional>
+          # report: reports/import-report.xml
+          # additional-args: <optional>
 ```
 
 ---
@@ -98,6 +103,8 @@ jobs:
 | `assets` | ❌ |  | Path to the DataStage assets to import |
 | `project` | ❌ |  | DataStage project name |
 | `project-id` | ❌ |  | DataStage project id |
+| `report` | ❌ | reports/import-report.xml | Path to output the import report |
+| `additional-args` | ❌ |  | Additional raw arguments to append to the mcix command |
 
 ---
 

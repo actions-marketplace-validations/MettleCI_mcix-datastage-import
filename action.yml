@@ -30,7 +30,6 @@ branding:
 # 1, true, TRUE, yes, YES, on, ON, and 
 # 0, false, FALSE, no, NO, off, OFF
 inputs:
-
   api-key:
     description: 'API key for authentication'
     required: true
@@ -58,6 +57,15 @@ inputs:
     required: false     # Required when -project not specified
     default: ""
 
+  report:
+    description: 'Path to output the import report'
+    required: false
+    default: "reports/import-report.xml"
+
+  additional-args:
+    description: 'Additional raw arguments to append to the mcix command'
+    required: false
+
 outputs:
   return-code:
     description: 'The return code of the command'
@@ -72,3 +80,5 @@ runs:
     PARAM_ASSETS: ${{ inputs.assets }}
     PARAM_PROJECT: ${{ inputs.project }}
     PARAM_PROJECT_ID: ${{ inputs.project-id }}
+    PARAM_REPORT: ${{ inputs.report }}
+    PARAM_ADDITIONAL_ARGS: ${{ inputs.additional-args }}
